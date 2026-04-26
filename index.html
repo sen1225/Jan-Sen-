@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jan Sen — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #1a1a28;
+    --text: #e8e6e3;
+    --text-muted: #8a8a9a;
+    --accent: #4fc3f7;
+    --accent-warm: #ff8a65;
+    --accent-green: #81c784;
+    --border: rgba(255,255,255,0.06);
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Grain overlay ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.7);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,195,247,0.08) 0%, transparent 70%);
+    top: 10%;
+    right: 10%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-bg-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,138,101,0.05) 0%, transparent 70%);
+    bottom: 20%;
+    left: 5%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -20px) scale(1.05); }
+  }
+
+  .hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), #b388ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.45s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: #81d4fa;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(79,195,247,0.25);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Sections ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-bottom: 3rem;
+    border-radius: 2px;
+  }
+
+  /* ── About ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(79,195,247,0.08);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+  }
+
+  .about-text strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Experience ── */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--border));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.3s;
+  }
+
+  .timeline-item:hover {
+    border-color: rgba(79,195,247,0.2);
+    background: var(--bg-card-hover);
+    transform: translateX(6px);
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3rem;
+    top: 2.2rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    transform: translateX(-5px);
+  }
+
+  .timeline-date {
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .timeline-desc li {
+    margin-bottom: 0.4rem;
+    list-style: none;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-desc li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .skill-group:hover {
+    border-color: rgba(79,195,247,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+
+  .skill-group-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .skill-group-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .skill-tag {
+    padding: 0.45rem 1rem;
+    background: rgba(79,195,247,0.08);
+    border: 1px solid rgba(79,195,247,0.15);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .skill-tag:hover {
+    background: rgba(79,195,247,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: scale(1.05);
+  }
+
+  /* ── Achievements ── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .achievement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .achievement-card:hover {
+    border-color: rgba(79,195,247,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.2);
+  }
+
+  .achievement-card:hover::before { opacity: 1; }
+
+  .achievement-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .achievement-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-sub {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* ── Education ── */
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    transition: all 0.3s;
+  }
+
+  .edu-card:hover {
+    border-color: rgba(79,195,247,0.2);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .edu-gpa {
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .edu-gpa-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .edu-gpa-of {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .edu-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .edu-info .edu-degree {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── Contact ── */
+  .contact-section {
+    text-align: center;
+    padding: 8rem 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.8rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(79,195,247,0.12);
+  }
+
+  .contact-icon {
+    font-size: 1.2rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── Scroll Animations ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(20px);
+      padding: 2rem;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .edu-card {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .timeline { padding-left: 2rem; }
+
+    section { padding: 4rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Jan<span>.</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Opportunities</div>
+    <h1>Jan <span class="highlight">Sen</span></h1>
+    <p class="hero-sub">Management student with a passion for data analytics, process optimization, and operational efficiency. Turning data into actionable insights.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Driven by Data,<br>Powered by Purpose</h2>
+  <div class="divider"></div>
+  <div class="about-grid reveal">
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-number">3.99</span>
+        <span class="stat-label">GPA / 4.00</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">3+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Awards</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Internships</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>I'm a <strong>Management student at Sam Ratulangi University</strong> with a strong foundation in analytical thinking, problem-solving, and team coordination.</p>
+      <br>
+      <p>My experience spans <strong>data analysis using Excel, SPSS, and Stata</strong>, managing organizational operations, and delivering freelance creative and analytical projects. I'm particularly interested in <strong>Product Supply</strong> — focusing on process optimization, operational efficiency, and data-driven execution.</p>
+      <br>
+      <p>Currently serving as <strong>General & Operational Director</strong> at Capital Market Study Group (KSPM ESTOC UNSRAT), leading cross-functional teams and implementing solutions to improve organizational performance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic Foundation</h2>
+  <div class="divider"></div>
+  <div class="edu-card reveal">
+    <div class="edu-gpa">
+      <div class="edu-gpa-number">3.99</div>
+      <div class="edu-gpa-of">/ 4.00</div>
+    </div>
+    <div class="edu-info">
+      <h3>Sam Ratulangi University</h3>
+      <p class="edu-degree">Bachelor of Management</p>
+      <p>August 2022 — August 2026 (Expected)</p>
+      <p style="margin-top:0.5rem; color: var(--text-muted); font-size:0.88rem;">Manado, Sulawesi Utara</p>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Where I've Contributed</h2>
+  <div class="divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">January 2026 — Present</div>
+      <div class="timeline-role">General & Operational Director (BOD)</div>
+      <div class="timeline-org">Capital Market Study Group — KSPM ESTOC UNSRAT</div>
+      <ul class="timeline-desc">
+        <li>Led and supervised organizational operations for effective program execution</li>
+        <li>Coordinated cross-functional teams to improve operational efficiency</li>
+        <li>Identified operational challenges and implemented performance solutions</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">September — October 2025</div>
+      <div class="timeline-role">Intern</div>
+      <div class="timeline-org">Department of Tourism — Manado</div>
+      <ul class="timeline-desc">
+        <li>Processed and managed operational data using Microsoft Excel for reporting</li>
+        <li>Improved efficiency in data handling through organized data management</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">July — August 2025</div>
+      <div class="timeline-role">Intern</div>
+      <div class="timeline-org">Ministry of Finance — KPKNL Manado</div>
+      <ul class="timeline-desc">
+        <li>Supported asset management and administrative operational processes</li>
+        <li>Assisted in data handling and documentation for auction-related activities</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">January 2024 — December 2025</div>
+      <div class="timeline-role">Assistant Manager — Public Relations</div>
+      <div class="timeline-org">Capital Market Study Group — KSPM ESTOC UNSRAT</div>
+      <ul class="timeline-desc">
+        <li>Managed team coordination in planning and executing programs</li>
+        <li>Organized task distribution and timelines for smooth operations</li>
+        <li>Coordinated with external stakeholders for program execution</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">July 2022 — Present</div>
+      <div class="timeline-role">Freelance Data Analyst & Creative Projects</div>
+      <div class="timeline-org">Self-employed</div>
+      <ul class="timeline-desc">
+        <li>Performed data processing and analysis using Excel, SPSS, and Stata</li>
+        <li>Managed multiple projects with high attention to detail and deadlines</li>
+        <li>Delivered design & animation projects aligned with client requirements</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I Bring to the Table</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">
+        <div class="skill-group-icon" style="background:rgba(79,195,247,0.12);">&#9881;</div>
+        Core Skills
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Analytical Thinking</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Process Improvement</span>
+        <span class="skill-tag">Team Coordination</span>
+        <span class="skill-tag">Time Management</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">
+        <div class="skill-group-icon" style="background:rgba(129,199,132,0.12);">&#128187;</div>
+        Technical Skills
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">SPSS</span>
+        <span class="skill-tag">Stata</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Google Suite</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">
+        <div class="skill-group-icon" style="background:rgba(255,138,101,0.12);">&#127760;</div>
+        Languages
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Indonesian (Native)</span>
+        <span class="skill-tag">English (Basic)</span>
+        <span class="skill-tag">Japanese (JLPT N5)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements">
+  <div class="section-label">Achievements</div>
+  <h2 class="section-title">Recognition & Awards</h2>
+  <div class="divider"></div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">&#127942;</div>
+      <div class="achievement-title">1st Place</div>
+      <div class="achievement-sub">Entrepreneurship Branding Video — Provincial Level</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">&#129352;</div>
+      <div class="achievement-title">2nd Place</div>
+      <div class="achievement-sub">KDMI Debate Competition — FEB UNSRAT</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">&#11088;</div>
+      <div class="achievement-title">Finalist</div>
+      <div class="achievement-sub">Islamic Capital Market Competition (ISFO)</div>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">&#128640;</div>
+      <div class="achievement-title">Top 10 Finalist</div>
+      <div class="achievement-sub">National Capital Market Olympiad — JFI Fest</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="divider" style="margin-left:auto; margin-right:auto;"></div>
+  <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem;">I'm always open to discussing new opportunities, collaborations, or just having a great conversation.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:Balikhoi25@gmail.com" class="contact-card">
+      <span class="contact-icon">&#9993;</span> Balikhoi25@gmail.com
+    </a>
+    <a href="tel:+628989709608" class="contact-card">
+      <span class="contact-icon">&#128222;</span> +62 8989709608
+    </a>
+    <a href="https://www.linkedin.com/in/jan-sen" target="_blank" class="contact-card">
+      <span class="contact-icon">&#128279;</span> LinkedIn
+    </a>
+    <a href="https://sl.unsrat.ac.id/jansen-portofolio" target="_blank" class="contact-card">
+      <span class="contact-icon">&#128188;</span> Portfolio
+    </a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Jan Sen. All rights reserved.
+</footer>
+
+<script>
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('active');
+  });
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
